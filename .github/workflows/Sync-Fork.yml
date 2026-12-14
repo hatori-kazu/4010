@@ -20,5 +20,6 @@ jobs:
           git remote add upstream "$UPSTREAM_REPO"
           git fetch upstream "$BRANCH"
           git checkout --track "upstream/$BRANCH"
+          git reset --hard upstream/kedit
           git merge --ff-only "upstream/$BRANCH"
-          git push origin "$BRANCH"
+          git push --force-with-lease origin kedit
