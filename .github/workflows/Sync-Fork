@@ -1,0 +1,24 @@
+name: Sync Fork
+
+on:
+  schedule:
+    - cron: '0 0 * * *' # 毎日 0:00 UTC
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Sync with upstream
+        env:
+          UPSTREAM_REPO: https://github.com/Sachisuke/4010.git
+          BRANCH: kedit
+        run: |
+          git remote add upstream "$UPSTREAM_REPO"
+          git fetch upstream "$BRANCH"
+          git checkout "$BRANCH"
+          git merge --ff-only "upstream/$BRANCH"
+          git push origin "$BRANCH"
